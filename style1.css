@@ -1,0 +1,350 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+.hero{
+
+    position:relative;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+.hero-bg{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    opacity:0.35;
+
+    z-index:1;
+
+}
+
+.hero-overlay{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(0,51,255,.45),
+        rgba(0,166,62,.45)
+    );
+
+    z-index:2;
+
+}
+
+.hero-content{
+
+    position:relative;
+
+    z-index:3;
+
+    color:white;
+
+    max-width:700px;
+
+}
+
+.logo{
+
+    width: 220px;
+
+    margin-bottom:10px;
+
+}
+
+.hero h1{
+
+    font-size:60px;
+
+    font-weight:700;
+
+    text-shadow:0 0 10px rgba(0,0,0,.4);
+
+}
+
+.hero p{
+
+    font-size:22px;
+
+    margin-top:15px;
+
+}
+
+.buttons{
+margin-top:30px;
+}
+
+.btn{
+padding:15px 25px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+margin:10px;
+display:inline-block;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.azul{
+background:#0033ff;
+color:white;
+}
+
+.verde{
+background:#00a63e;
+color:white;
+}
+
+section{
+padding:70px 10%;
+}
+
+h2{
+text-align:center;
+margin-bottom:30px;
+font-size:35px;
+}
+
+.curiosidade{
+background:#5f00d9;
+color:white;
+text-align:center;
+}
+
+.curiosidade-img{
+width:100%;
+max-width:500px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+.cards{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+width:250px;
+text-align:center;
+box-shadow:0 0 15px rgba(0,0,0,.1);
+}
+
+.funciona{
+background:#f0f7ff;
+}
+
+.passos{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.passo{
+background:white;
+padding:25px;
+border-radius:20px;
+width:250px;
+text-align:center;
+}
+
+.ods{
+background:white;
+}
+
+.ods ul{
+max-width:700px;
+margin:auto;
+}
+
+.ods li{
+margin:10px 0;
+}
+
+.impacto{
+background:#00a63e;
+color:white;
+}
+
+.impacto-grid{
+display:flex;
+justify-content:center;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.impacto h3{
+font-size:45px;
+}
+
+footer{
+background:#0033aa;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.hero-bg{
+
+    animation:zoom 12s infinite alternate;
+
+}
+
+@keyframes zoom{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 1024px){
+
+    .hero h1{
+        font-size: 45px;
+    }
+
+    section{
+        padding: 50px 5%;
+    }
+
+}
+
+@media (max-width: 768px){
+
+    .hero{
+        height: auto;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    .hero-content{
+        max-width: 100%;
+    }
+
+    .hero h1{
+        font-size: 36px;
+    }
+
+    .hero p{
+        font-size: 18px;
+    }
+
+    .logo{
+        width: 150px;
+    }
+
+    .buttons{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .btn{
+        width: 90%;
+        max-width: 320px;
+        text-align: center;
+    }
+
+    .cards,
+    .passos,
+    .impacto-grid{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card,
+    .passo{
+        width: 100%;
+        max-width: 350px;
+    }
+
+    h2{
+        font-size: 28px;
+    }
+
+    .curiosidade-img{
+        width: 100%;
+    }
+
+    select,
+    input,
+    button{
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px){
+
+    .hero h1{
+        font-size: 30px;
+    }
+
+    .hero p{
+        font-size: 16px;
+    }
+
+    .logo{
+        width: 120px;
+    }
+
+    h2{
+        font-size: 24px;
+    }
+
+    footer{
+        padding: 25px 15px;
+        font-size: 14px;
+    }
+
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Minhas Reservas</title>
+
+    <link rel="stylesheet" href="style2.css">
+
+</head>
+
+<body>
+
+<section>
+
+    <h2>📦 Pendentes para Coleta</h2>
+
+    <div class="card-uniforme" id="cardUniforme"></div>
+
+
+
+</section>
+<br></br>
+    <a href="index.html" class="btn-voltar">
+        ← Início
+    </a>
+
+<script src="painel.js"></script>
+<script>
+
+const escola =
+    localStorage.getItem("painelEscola");
+
+const uniforme =
+    localStorage.getItem("painelUniforme");
+
+const tamanho =
+    localStorage.getItem("painelTamanho");
+
+const coleta =
+    localStorage.getItem("painelColeta");
+
+const card =
+    document.getElementById("cardUniforme");
+
+if(escola){
+
+    card.innerHTML = `
+
+        <h3>${uniforme}</h3>
+
+        <p>
+            🏫 Escola: ${escola}
+        </p>
+
+        <p>
+            📏 Tamanho: ${tamanho}
+        </p>
+
+        <p>
+            ${coleta}
+        </p>
+
+        <p class="pendente">
+
+            ⏳ Status: Pendente para coleta
+
+        </p>
+
+        <button
+            class="btn verde"
+            onclick="coletar(this)">
+
+            Marcar como coletado
+
+        </button>
+
+    `;
+
+}else{
+
+    card.innerHTML = `
+
+        <h3>Nenhuma reserva encontrada</h3>
+
+        <p>
+            Procure um uniforme para que ele apareça aqui.
+        </p>
+
+    `;
+
+}
+
+function coletar(botao){
+
+    const card =
+        botao.parentElement;
+
+    card.querySelector(".pendente")
+    .innerHTML =
+        "✅ Status: Coletado";
+
+    botao.style.display =
+        "none";
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Reserva Confirmada</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<section>
+
+    <h2>Parabéns!</h2>
+
+    <p>
+
+        Sua reserva foi realizada com sucesso.
+
+    </p>
+
+    <h3>Ponto de retirada mais próximo</h3>
+
+    <select id="localDoacao">
+
+        <option value="">
+        Selecione um local
+        </option>
+
+    </select>
+
+    <p>
+
+        📅 Até: 15/08/2026
+
+    </p>
+
+    <a href="painel.html" class="btn verde">
+
+        Ver minhas reservas
+
+    </a>
+
+</section>
+
+</body>
+
+</html>
+
+<script src="locais-doacao.js"></script>
+
+<script>
+
+const select = document.getElementById("localDoacao");
+
+locaisDoacao.forEach(local => {
+
+    const option = document.createElement("option");
+
+    option.value = local.endereco;
+
+    option.textContent = `${local.nome} - ${local.endereco}`;
+
+    select.appendChild(option);
+
+});
+
+</script>

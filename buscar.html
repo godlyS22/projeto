@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Buscar Uniforme</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<script>
+
+function encontrarUniforme(){
+    
+    const tipoEscola =
+        document.getElementById("tipoEscola").value;
+
+    const escola =
+        document.getElementById("escola").value;
+
+    const uniforme =
+        document.getElementById("uniforme").value;
+
+        localStorage.setItem(
+        "uniforme",
+        uniforme
+        );
+
+    const tamanho =
+        document.getElementById("tamanho").value;
+
+    if(!escola){
+
+        alert(
+            "Selecione uma escola."
+        );
+
+        return;
+
+    }
+
+    localStorage.setItem(
+        "tipoEscola",
+        tipoEscola
+    );
+
+    localStorage.setItem(
+        "escola",
+        escola
+    );
+
+    localStorage.setItem(
+        "uniforme",
+        uniforme
+    );
+
+    localStorage.setItem(
+        "tamanho",
+        tamanho
+    );
+
+    window.location.href =
+        "resultado.html";
+
+}
+
+</script>
+<body>
+    <section>
+
+        <h2>Encontrar Uniforme</h2>
+
+        <label>Tipo de escola</label>
+
+        <select id="tipoEscola">
+
+            <option value="">Selecione...</option>
+
+            <option value="municipal">Municipal</option>
+
+            <option value="estadual">Estadual</option>
+
+            <option value="particular">Particular</option>
+
+            <option value="civico">Cívico-Militar</option>
+
+            <option value="federal">Federal/Técnica</option>
+
+        </select>
+
+        <br><br>
+
+        <label>Nome da escola</label>
+
+        <select id="escola">
+
+            <option value="">
+                Primeiro selecione o tipo de escola
+            </option>
+
+        </select>
+
+    
+
+        <script src="escolas.js"></script>
+        <script src="filtro-escolas.js"></script>
+
+        <br><br>
+
+        <label>Tipo de peça</label>
+
+        <select id="uniforme">
+
+            
+            <option value="Camisa">Camisa</option>
+
+            <option value="Calca">Calça</option>
+
+            <option value="Bermuda">Bermuda</option>
+
+            <option value="Agasalho">Agasalho</option>
+
+        </select>
+
+        <br><br>
+
+        <label>Tamanho</label>
+
+        <select id="tamanho">
+
+            <option>P</option>
+
+            <option>M</option>
+
+            <option>G</option>
+
+            <option>GG</option>
+
+        </select>
+
+        <br><br>
+
+        <button
+            class="btn verde"
+            onclick="encontrarUniforme()">
+
+            Encontrar ponto de coleta
+
+        </button>
+
+           
+        
+    </section>
+</body>
+
+</html>

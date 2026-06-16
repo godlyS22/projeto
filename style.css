@@ -1,0 +1,257 @@
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #f4f4f4;
+
+}
+
+.hero {
+
+    background: linear-gradient(
+        135deg,
+        #2500c8,
+        #009245
+    );
+
+    color: white;
+
+    text-align: center;
+
+    padding: 80px 20px;
+
+}
+
+.hero h1 {
+
+    font-size: 50px;
+
+}
+
+.hero p {
+
+    font-size: 20px;
+
+}
+
+.botoes {
+
+    margin-top: 30px;
+
+}
+
+.btn {
+
+    display: inline-block;
+
+    background: #2500c8;
+
+    color: white;
+
+    padding: 15px 25px;
+
+    border-radius: 30px;
+
+    text-decoration: none;
+
+    margin: 10px;
+
+}
+
+.verde {
+
+    background: #009245;
+
+}
+
+section {
+
+    background: white;
+
+    max-width: 900px;
+
+    margin: 20px auto;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+}
+
+footer {
+
+    background: #2500c8;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 20px;
+
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 1024px){
+
+    .hero h1{
+        font-size: 45px;
+    }
+
+    section{
+        padding: 50px 5%;
+    }
+
+}
+
+@media (max-width: 768px){
+
+    .hero{
+        height: auto;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    .hero-content{
+        max-width: 100%;
+    }
+
+    .hero h1{
+        font-size: 36px;
+    }
+
+    .hero p{
+        font-size: 18px;
+    }
+
+    .logo{
+        width: 150px;
+    }
+
+    .buttons{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .btn{
+        width: 90%;
+        max-width: 320px;
+        text-align: center;
+    }
+
+    .cards,
+    .passos,
+    .impacto-grid{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card,
+    .passo{
+        width: 100%;
+        max-width: 350px;
+    }
+
+    h2{
+        font-size: 28px;
+    }
+
+    .curiosidade-img{
+        width: 100%;
+    }
+
+    select,
+    input,
+    button{
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px){
+
+    .hero h1{
+        font-size: 30px;
+    }
+
+    .hero p{
+        font-size: 16px;
+    }
+
+    .logo{
+        width: 120px;
+    }
+
+    h2{
+        font-size: 24px;
+    }
+
+    footer{
+        padding: 25px 15px;
+        font-size: 14px;
+    }
+
+}
+
+.resultado-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:40px;
+
+    flex-wrap:wrap;
+
+}
+
+.resultado-info{
+
+    flex:1;
+
+    min-width:300px;
+
+}
+
+.resultado-info p{
+
+    margin:15px 0;
+
+    font-size:18px;
+
+}
+
+.resultado-imagem{
+
+    flex:1;
+
+    text-align:center;
+
+}
+
+.resultado-imagem img{
+
+    width:100%;
+
+    max-width:350px;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.15);
+
+}
+
+.disponivel{
+
+    color:green;
+
+    font-weight:bold;
+
+}

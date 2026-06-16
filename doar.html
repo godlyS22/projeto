@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Doar Uniforme</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<section>
+
+    <h2>
+
+        ❤️ Doar Uniforme
+
+    </h2>
+
+    <p id="boasVindas"></p>
+
+    <label>Escola</label>
+
+        <select id="escola">
+
+            <option value="">
+                Selecione uma escola
+            </option>
+        </select>
+    <br><br>
+
+    <label>Tipo</label>
+
+    <select>
+
+        <option>Camisa</option>
+
+        <option>Calça</option>
+
+        <option>Bermuda</option>
+
+        <option>Agasalho</option>
+
+    </select>
+
+    <br><br>
+
+    <label>Tamanho</label>
+
+    <select>
+
+        <option>P</option>
+
+        <option>M</option>
+
+        <option>G</option>
+
+        <option>GG</option>
+
+    </select>
+
+    <br><br>
+
+    <label>Foto do uniforme</label>
+
+    <input type="file"
+           accept="image/*"
+           capture="environment">
+
+    <br><br>
+
+    <label>Ponto de coleta</label>
+
+<label>Ponto de coleta</label>
+
+<select id="pontoColeta">
+
+    <option value="">
+        Selecione um ponto de coleta
+    </option>
+
+</select>   
+    <br><br>
+
+    <button class="btn verde"
+            onclick="confirmarDoacao()">
+
+        Confirmar Doação
+
+    </button>
+
+</section>
+
+<script>
+
+const usuario =
+    localStorage.getItem("usuario");
+
+document.getElementById(
+    "boasVindas"
+).innerHTML =
+    "Olá, " +
+    usuario +
+    "!";
+
+function confirmarDoacao() {
+
+    alert(
+        "Obrigado pela sua doação! ❤️"
+    );
+
+    window.location.href =
+        "index.html";
+
+}
+
+
+</script>
+
+<script src="escolas.js"></script>
+
+<script>
+
+const selectEscola =
+    document.getElementById("escola");
+
+Object.values(escolas)
+    .flat()
+    .sort()
+    .forEach(nome => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = nome;
+
+        option.textContent = nome;
+
+        selectEscola.appendChild(option);
+
+    });
+
+</script>
+
+<script src="locais-doacao.js"></script>
+
+<script>
+
+const selectColeta =
+    document.getElementById("pontoColeta");
+
+locaisDoacao.forEach(local => {
+
+    const option =
+        document.createElement("option");
+
+    option.value = local.nome;
+
+    option.textContent =
+        local.nome + " - " +
+        local.endereco;
+
+    selectColeta.appendChild(option);
+
+});
+
+</script>
+
+</body>
+
+</html>

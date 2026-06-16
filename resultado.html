@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Resultado</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<script>
+
+function reservarUniforme(){
+
+    const escola =
+        localStorage.getItem("escola");
+
+    const uniforme =
+        localStorage.getItem("uniforme");
+
+    const tamanho =
+        localStorage.getItem("tamanho");
+
+    const coleta =
+        document
+        .getElementById("coleta")
+        .innerText;
+
+    localStorage.setItem(
+        "painelEscola",
+        escola
+    );
+
+    localStorage.setItem(
+        "painelUniforme",
+        uniforme
+    );
+
+    localStorage.setItem(
+        "painelTamanho",
+        tamanho
+    );
+
+    localStorage.setItem(
+        "painelColeta",
+        coleta
+    );
+
+    window.location.href =
+        "painel.html";
+
+}
+
+</script>
+
+<body>
+
+<section>
+
+    <h2>Uniforme Encontrado</h2>
+
+    <div class="resultado-container">
+
+        <div class="resultado-info">
+
+            <p id="escola"></p>
+
+            <p id="uniforme"></p>
+
+            <p id="tamanho"></p>
+
+            <p id="coleta"></p>
+
+            <p class="disponivel">
+
+                🟢 Disponível para retirada
+
+            </p>
+
+        </div>
+
+        <div class="resultado-imagem">
+
+            <img
+                id="fotoUniforme"
+                src=""
+                alt="Uniforme Escolar">
+
+        </div>
+
+    </div>
+
+    <button
+        class="btn verde"
+        onclick="reservarUniforme()">
+
+        Reservar Uniforme
+
+    </button>    
+
+</section>
+
+<script src="locais-doacao.js"></script>
+
+
+
+</body>
+<script>
+
+const escola =
+    localStorage.getItem("escola");
+
+const uniforme =
+    localStorage.getItem("uniforme");
+
+    console.log("Uniforme salvo:", uniforme);
+
+switch(uniforme){
+
+    case "Camisa":
+        fotoUniforme.src = "imagens/camisa.png";
+        break;
+
+    case "Calca":
+        fotoUniforme.src = "imagens/calca.png";
+        break;
+
+    case "Bermuda":
+        fotoUniforme.src = "imagens/bermuda.png";
+        break;
+
+    case "Agasalho":
+        fotoUniforme.src = "imagens/agasalho.png";
+        break;
+
+    default:
+        fotoUniforme.src = "imagens/sem-imagem.png";
+}
+
+const tamanho =
+    localStorage.getItem("tamanho");
+
+document.getElementById("escola")
+.innerHTML =
+    "🏫 Escola: " + escola;
+
+document.getElementById("uniforme")
+.innerHTML =
+    "👕 Uniforme: " + uniforme;
+
+document.getElementById("tamanho")
+.innerHTML =
+    "📏 Tamanho: " + tamanho;
+
+/*
+Pega um local aleatório
+*/
+
+const local =
+    locaisDoacao[
+        Math.floor(
+            Math.random() *
+            locaisDoacao.length
+        )
+    ];
+
+document.getElementById("coleta")
+.innerHTML =
+    "📍 Ponto de coleta: " +
+    local.nome;
+
+
+
+</script>
+
+</html>
